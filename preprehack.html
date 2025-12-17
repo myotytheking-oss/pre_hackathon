@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hour Counter</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: Arial, sans-serif;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+        h1 {
+            color: #333;
+            margin: 0 0 20px;
+        }
+        .time-display {
+            font-size: 48px;
+            font-weight: bold;
+            color: #667eea;
+            margin: 20px 0;
+        }
+        button {
+            padding: 10px 20px;
+            margin: 10px;
+            font-size: 16px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #764ba2;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Hour Counter</h1>
+        <div class="time-display" id="display">0 hours</div>
+        <button onclick="addHour()">+ 1 Hour</button>
+        <button onclick="reset()">Reset</button>
+    </div>
+    <div>
+        <h1>
+            Test pour le hackathon
+        </h1>
+    </div>
+
+    <script>
+        let hours = 0;
+
+        function addHour() {
+            hours++;
+            updateDisplay();
+        }
+
+        function reset() {
+            hours = 0;
+            updateDisplay();
+        }
+
+        function updateDisplay() {
+            document.getElementById('display').textContent = hours + ' hour' + (hours !== 1 ? 's' : '');
+        }
+    </script>
+</body>
+</html>
